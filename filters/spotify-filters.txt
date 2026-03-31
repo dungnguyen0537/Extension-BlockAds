@@ -1,0 +1,81 @@
+! DShineeTools — Spotify Ad Blocking Filters
+! Homepage: https://github.com/DShineeTools
+! Last modified: 2026-03-31
+! License: MIT
+!
+! === Network Blocking Rules ===
+!
+! Spotify ad serving endpoints
+||spclient.wg.spotify.com/ads/^
+||spclient.wg.spotify.com/ad-logic/^
+||spclient.wg.spotify.com/monetize/^
+||spclient.wg.spotify.com/gabo-receiver-service/^
+||spotify.com/ad/^
+||spotify.com/ads/^
+!
+! Spotify ad audio streams
+||audio-ak-spotify-com.akamaized.net/audio/^$media
+||audio-fa.scdn.co/ad/^$media
+||heads-fa.scdn.co/ad/^$media
+!
+! === Cosmetic Hiding Rules ===
+!
+! Upgrade to Premium banners
+spotify.com##[data-testid="upgrade-button"]
+spotify.com##button[data-testid="upgrade-button"]
+spotify.com##.upgrade-button
+spotify.com##.UpgradePage
+!
+! Premium upsell modals
+spotify.com##[data-testid="premium-upsell"]
+spotify.com##.PremiumUpsell
+spotify.com##div[class*="UpgradeModal"]
+spotify.com##div[aria-label*="upgrade"]
+spotify.com##div[aria-label*="Premium"]
+!
+! Ad slot containers
+spotify.com##[data-testid="ad-slot-container"]
+spotify.com##[data-testid="ad-slot"]
+spotify.com##div[class*="AdSlot"]
+spotify.com##div[class*="adSlot"]
+spotify.com##.ad-slot
+!
+! Leaderboard / banner ads
+spotify.com##[data-testid="leaderboard"]
+spotify.com##.leaderboard-ad
+spotify.com##div[class*="Leaderboard"]
+spotify.com##div[class*="leaderboard"]
+!
+! Sponsor containers
+spotify.com##.sponsor-container
+spotify.com##div[class*="sponsor"]
+spotify.com##div[class*="Sponsor"]
+spotify.com##section[data-testid*="sponsor"]
+!
+! Ad iframes
+spotify.com##iframe[src*="/ad"]
+!
+! Ad markers & badges
+spotify.com##span[class*="ad-marker"]
+spotify.com##span[class*="AdMarker"]
+spotify.com##div[class*="ad-badge"]
+!
+! HPTO (House Promo Track Overlay) 
+spotify.com##div[class*="hpto"]
+spotify.com##div[class*="Hpto"]
+!
+! Sidebar ads
+spotify.com##aside[class*="ad"]
+spotify.com##aside[data-testid*="ad"]
+!
+! Now playing ad
+spotify.com##div[data-testid="now-playing-ad"]
+spotify.com##div[class*="NowPlayingAd"]
+!
+! Upgrade footer
+spotify.com##footer[class*="upgrade"]
+spotify.com##div[class*="UpgradeFooter"]
+spotify.com##.upgrade-cta
+!
+! Sponsored playlists
+spotify.com##div[data-testid*="ad-"]

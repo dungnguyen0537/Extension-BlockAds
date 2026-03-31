@@ -1,0 +1,16 @@
+! DShineeTools — Custom User Filters
+! 
+! Thêm filter rules của bạn vào đây.
+! Syntax hỗ trợ:
+!
+! Chặn network request:
+!   ||example.com/ads/*
+!
+! Ẩn element trên trang:
+!   example.com##.ad-banner
+!
+! Ngoại lệ (cho phép):
+!   @@||trusted-site.com/script.js
+!
+! Chi tiết syntax: https://adblockplus.org/filter-cheatsheet
+!

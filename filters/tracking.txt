@@ -1,0 +1,31 @@
+! DShineeTools — Tracking Protection Filters
+! Homepage: https://github.com/DShineeTools
+! Last modified: 2026-03-31
+! License: MIT
+!
+! === Tracking Pixels & Beacons ===
+||pixel.facebook.com^
+||pixel.quantserve.com^
+||b.scorecardresearch.com^
+||sb.scorecardresearch.com^
+||secure-us.imrworldwide.com^
+!
+! === Analytics Services ===
+||google-analytics.com^$script,xmlhttprequest
+||googletagmanager.com/gtag^$script
+||analytics.google.com^
+||stats.g.doubleclick.net^
+!
+! === Fingerprinting ===
+||cdn.krxd.net^
+||cdn.segment.com^
+||js-agent.newrelic.com^
+!
+! === Cookie Syncing ===
+||idsync.rlcdn.com^
+||match.adsrvr.org^
+||cm.g.doubleclick.net^
+!
+! === Telemetry ===
+||telemetry.spotify.com^$xmlhttprequest
+||metrics.spotify.com^$xmlhttprequest

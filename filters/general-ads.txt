@@ -1,0 +1,50 @@
+! DShineeTools — General Ad Blocking Filters
+! Homepage: https://github.com/DShineeTools
+! Last modified: 2026-03-31
+! License: MIT
+!
+! Curated subset of popular ad networks
+! These rules block common ad/tracking domains across all websites
+!
+! === Major Ad Networks ===
+||adnxs.com^
+||adsrvr.org^
+||amazon-adsystem.com^
+||criteo.com^
+||outbrain.com/outbrain^
+||taboola.com^
+||moatads.com^
+||rubiconproject.com^
+||pubmatic.com^
+||casalemedia.com^
+||openx.net^
+||sharethrough.com^
+||smartadserver.com^
+||teads.tv^
+||mediavine.com^
+!
+! === Tracking / Analytics ===
+||scorecardresearch.com^
+||quantserve.com^
+||hotjar.com^
+||demdex.net^
+!
+! === Social Tracking ===
+||facebook.com/tr/$image,xmlhttprequest
+||connect.facebook.net/signals$script
+!
+! === General Ad Selectors ===
+##div[id^="google_ads_"]
+##div[id^="div-gpt-ad"]
+##ins.adsbygoogle
+##div[class*="ad-container"]
+##div[class*="ad-wrapper"]
+##div[class*="ad-banner"]
+##div[id*="ad-slot"]
+##.ad-unit
+##.ad-placeholder
+##aside[class*="ad-"]
+##div[data-ad]
+##div[data-ad-slot]
+##iframe[src*="doubleclick.net"]
+##iframe[src*="googlesyndication.com"]

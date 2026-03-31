@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DShineeTools - Hướng dẫn cài đặt Extension</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #6C5CE7;
+      --primary-light: #a29bfe;
+      --primary-dark: #5541d9;
+      --bg: #06060b;
+      --bg-card: rgba(16, 17, 26, 0.9);
+      --bg-glass: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.06);
+      --text: #f0f0f5;
+      --text-secondary: #8b8ca0;
+      --text-muted: #52536a;
+      --youtube: #FF0000;
+      --spotify: #1DB954;
+      --success: #00cec9;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated background */
+    .bg-effects {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float-orb 8s ease-in-out infinite;
+    }
+
+    .bg-orb-1 {
+      width: 500px;
+      height: 500px;
+      background: rgba(108, 92, 231, 0.12);
+      top: -10%;
+      left: -5%;
+      animation-delay: 0s;
+    }
+
+    .bg-orb-2 {
+      width: 400px;
+      height: 400px;
+      background: rgba(29, 185, 84, 0.08);
+      bottom: 10%;
+      right: -5%;
+      animation-delay: 3s;
+    }
+
+    .bg-orb-3 {
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 0, 0, 0.06);
+      top: 50%;
+      left: 40%;
+      animation-delay: 5s;
+    }
+
+    @keyframes float-orb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* Grid pattern overlay */
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 0 50px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background: rgba(108, 92, 231, 0.12);
+      border: 1px solid rgba(108, 92, 231, 0.25);
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-light);
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-logo svg {
+      filter: drop-shadow(0 0 30px rgba(108, 92, 231, 0.4));
+    }
+
+    .hero-title {
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-title .brand-accent {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .hero-features {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .hero-feature-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .yt-icon { background: rgba(255, 0, 0, 0.15); color: var(--youtube); }
+    .sp-icon { background: rgba(29, 185, 84, 0.15); color: var(--spotify); }
+    .dns-icon-sm { background: rgba(108, 92, 231, 0.15); color: var(--primary-light); }
+
+    /* Section */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-left: 42px;
+    }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+    }
+
+    .step:hover {
+      border-color: rgba(108, 92, 231, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(108, 92, 231, 0.15);
+      border: 1px solid rgba(108, 92, 231, 0.3);
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-light);
+      flex-shrink: 0;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .step-url {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 14px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Inter', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-light);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: all;
+    }
+
+    .step-url:hover {
+      background: rgba(108, 92, 231, 0.15);
+      border-color: rgba(108, 92, 231, 0.4);
+    }
+
+    .step-image {
+      margin-top: 12px;
+      padding: 8px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .step-image img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    .step-tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: rgba(0, 206, 201, 0.06);
+      border: 1px solid rgba(0, 206, 201, 0.15);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--success);
+      line-height: 1.4;
+    }
+
+    /* Layers Grid */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .layer-card {
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+    }
+
+    .layer-card:hover {
+      border-color: rgba(108, 92, 231, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .layer-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: rgba(108, 92, 231, 0.15);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-light);
+      margin-bottom: 10px;
+    }
+
+    .layer-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .layer-card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Download Button */
+    .download-section {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+    }
+
+    .btn-download:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(108, 92, 231, 0.55);
+    }
+
+    .btn-download:active {
+      transform: translateY(-1px);
+    }
+
+    .download-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .footer-brand {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Toast for copy */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      padding: 10px 24px;
+      background: var(--primary);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 30px;
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(108, 92, 231, 0.5);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .container { padding: 20px 16px 40px; }
+      .hero { padding: 40px 0 30px; }
+      .hero-title { font-size: 32px; }
+      .hero-subtitle { font-size: 15px; }
+      .hero-features { gap: 16px; }
+      .layers-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background effects -->
+  <div class="bg-effects">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Manifest V3 • Miễn phí
+      </div>
+      
+      <div class="hero-logo">
+        <svg width="64" height="64" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L3 8v12l11 6 11-6V8L14 2z" fill="url(#hg1)" opacity="0.9"/>
+          <path d="M14 6l-7 4v8l7 4 7-4v-8l-7-4z" fill="url(#hg2)"/>
+          <path d="M14 10l-3.5 2v4l3.5 2 3.5-2v-4L14 10z" fill="#fff" opacity="0.95"/>
+          <defs>
+            <linearGradient id="hg1" x1="3" y1="2" x2="25" y2="26">
+              <stop offset="0%" stop-color="#6C5CE7"/><stop offset="100%" stop-color="#a29bfe"/>
+            </linearGradient>
+            <linearGradient id="hg2" x1="7" y1="6" x2="21" y2="22">
+              <stop offset="0%" stop-color="#a29bfe"/><stop offset="100%" stop-color="#6C5CE7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <h1 class="hero-title">
+        DShinee<span class="brand-accent">Tools</span>
+      </h1>
+      <p class="hero-subtitle">
+        Chặn quảng cáo YouTube & Spotify với hệ thống bảo vệ 4 tầng. 
+        Trải nghiệm giải trí không gián đoạn.
+      </p>
+
+      <div class="hero-features">
+        <div class="hero-feature">
+          <span class="hero-feature-icon yt-icon">▶</span>
+          YouTube
+        </div>
+        <div class="hero-feature">
+          <span class="hero-feature-icon sp-icon">♫</span>
+          Spotify
+        </div>
+        <div class="hero-feature">
+          <span class="hero-feature-icon dns-icon-sm">⊕</span>
+          DNS Protection
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Layers -->
+    <section class="section">
+      <h2 class="section-title">
+        <span class="section-title-num">🛡</span>
+        Hệ thống bảo vệ 4 tầng
+      </h2>
+      <p class="section-desc">Nhiều lớp bảo vệ chồng lên nhau để chặn quảng cáo hiệu quả nhất</p>
+      
+      <div class="layers-grid">
+        <div class="layer-card">
+          <div class="layer-num-badge">1</div>
+          <div class="layer-card-title">DNS Server</div>
+          <div class="layer-card-desc">Chặn domain quảng cáo ngay từ tầng DNS, trước khi request được gửi đi</div>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num-badge">2</div>
+          <div class="layer-card-title">Network Rules</div>
+          <div class="layer-card-desc">60+ rules chặn request đến ad servers trong trình duyệt</div>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num-badge">3</div>
+          <div class="layer-card-title">Content Script</div>
+          <div class="layer-card-desc">Tự động skip, tăng tốc 16x, tắt tiếng khi quảng cáo phát</div>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num-badge">4</div>
+          <div class="layer-card-title">Cosmetic Filter</div>
+          <div class="layer-card-desc">CSS rules ẩn hoàn toàn các phần tử quảng cáo trên trang</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Steps -->
+    <section class="section">
+      <h2 class="section-title">
+        <span class="section-title-num">📥</span>
+        Hướng dẫn cài đặt
+      </h2>
+      <p class="section-desc">Chỉ cần 4 bước đơn giản, không cần kiến thức kỹ thuật</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Tải Extension</div>
+            <div class="step-desc">
+              Tải file ZIP về máy tính, sau đó <strong>giải nén</strong> ra một thư mục.<br>
+              Nhớ vị trí thư mục đã giải nén.
+            </div>
+            <div class="step-tip">
+              💡 Giải nén bằng cách: Click chuột phải → "Extract All..." hoặc "Giải nén tại đây"
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Mở trang Extensions</div>
+            <div class="step-desc">
+              Mở trình duyệt <strong>Chrome</strong> hoặc <strong>Edge</strong>, gõ địa chỉ sau vào thanh URL:
+            </div>
+            <div class="step-url" onclick="copyText('chrome://extensions/')">
+              chrome://extensions/ &nbsp;📋
+            </div>
+            <div class="step-tip">
+              💡 Với Edge, dùng: <code>edge://extensions/</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Bật Developer Mode</div>
+            <div class="step-desc">
+              Tìm công tắc <strong>"Chế độ nhà phát triển"</strong> (Developer mode) ở <strong>góc phải trên</strong> của trang và bật nó lên.
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Tải Extension vào trình duyệt</div>
+            <div class="step-desc">
+              Click nút <strong>"Tải tiện ích đã giải nén"</strong> (Load unpacked) → Chọn thư mục đã giải nén ở Bước 1.
+            </div>
+            <div class="step-tip">
+              ✅ Xong! Extension đã được cài đặt. Icon <strong>DShineeTools</strong> sẽ xuất hiện trên thanh công cụ.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DNS Setup -->
+    <section class="section">
+      <h2 class="section-title">
+        <span class="section-title-num">🌐</span>
+        Cấu hình DNS (Tùy chọn)
+      </h2>
+      <p class="section-desc">Kích hoạt tầng bảo vệ thứ nhất để chặn quảng cáo ở cấp độ mạng</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Mở cài đặt DNS</div>
+            <div class="step-desc">Click icon DShineeTools → Tab <strong>DNS</strong> → Click <strong>"Mở cài đặt DNS"</strong></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Cấu hình DNS bảo mật</div>
+            <div class="step-desc">
+              Bật <strong>"Sử dụng DNS bảo mật"</strong> → Chọn <strong>"Tùy chỉnh"</strong> → Dán URL:
+            </div>
+            <div class="step-url" onclick="copyText('https://dshineedns.duckdns.org/dns-query')">
+              https://dshineedns.duckdns.org/dns-query &nbsp;📋
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-brand">DShinee<span style="color: var(--primary-light)">Tools</span></div>
+      <div class="footer-copy">© 2026 DShineeTools • Manifest V3 • Miễn phí mãi mãi</div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Đã sao chép: ' + text);
+      }).catch(() => {
+        // Fallback
+        const el = document.createElement('textarea');
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast('Đã sao chép!');
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>

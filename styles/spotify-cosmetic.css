@@ -1,0 +1,93 @@
+/* ============================================
+   DShineeTools — Spotify Cosmetic Filters  
+   Auto-compiled from spotify-filters.txt
+   ============================================ */
+
+/* === Upgrade/Premium prompts === */
+[data-testid="upgrade-button"],
+button[data-testid="upgrade-button"],
+.upgrade-button,
+.UpgradePage {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+[data-testid="premium-upsell"],
+.PremiumUpsell,
+div[class*="UpgradeModal"],
+div[aria-label*="upgrade"],
+div[aria-label*="Premium"] {
+  display: none !important;
+}
+
+/* === Ad containers === */
+[data-testid="ad-slot-container"],
+[data-testid="ad-slot"],
+div[class*="AdSlot"],
+div[class*="adSlot"],
+.ad-slot {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* === Leaderboard / banner === */
+[data-testid="leaderboard"],
+.leaderboard-ad,
+div[class*="Leaderboard"],
+div[class*="leaderboard"] {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* === Sponsor === */
+.sponsor-container,
+div[class*="sponsor"],
+div[class*="Sponsor"],
+section[data-testid*="sponsor"] {
+  display: none !important;
+}
+
+/* === Ad iframes === */
+iframe[src*="/ad"] {
+  display: none !important;
+}
+
+/* === Ad markers === */
+span[class*="ad-marker"],
+span[class*="AdMarker"],
+div[class*="ad-badge"] {
+  display: none !important;
+}
+
+/* === HPTO containers === */
+div[class*="hpto"],
+div[class*="Hpto"] {
+  display: none !important;
+}
+
+/* === Sidebar ads === */
+aside[class*="ad"],
+aside[data-testid*="ad"] {
+  display: none !important;
+}
+
+/* === Now playing ad === */
+div[data-testid="now-playing-ad"],
+div[class*="NowPlayingAd"] {
+  display: none !important;
+}
+
+/* === Upgrade footer === */
+footer[class*="upgrade"],
+div[class*="UpgradeFooter"],
+.upgrade-cta {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* === Sponsored playlists === */
+div[data-testid*="ad-"] {
+  display: none !important;
+}

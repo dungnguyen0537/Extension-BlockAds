@@ -1,0 +1,100 @@
+/* ============================================
+   DShineeTools — YouTube Cosmetic Filters
+   Auto-compiled from youtube-filters.txt
+   ============================================ */
+
+/* === Video Player Ads === */
+.ytp-ad-overlay-container,
+.ytp-ad-overlay-slot,
+.ytp-ad-text-overlay,
+.ytp-ad-image-overlay {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+.ytp-ad-overlay-close-container,
+.ytp-ad-overlay-close-button {
+  display: none !important;
+}
+
+.ytp-ad-progress-list,
+.ytp-ad-survey,
+.ytp-ad-feedback-dialog-renderer,
+.ytp-ad-preview-container,
+.ytp-ad-skip-ad-slot,
+.ytp-ad-action-interstitial,
+.ytp-ad-button {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* === Companion & sidebar ads === */
+#companion,
+#player-ads,
+ytd-companion-slot-renderer {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* === Masthead banner === */
+#masthead-ad,
+ytd-masthead-ad-renderer {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* === In-feed promoted content === */
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-sparkles-text-search-renderer,
+ytd-display-ad-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-ad-slot-renderer,
+ytd-banner-promo-renderer,
+ytd-statement-banner-renderer,
+ytd-brand-video-singleton-renderer,
+ytd-brand-video-shelf-renderer {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* === Search ads === */
+ytd-search-pyv-renderer {
+  display: none !important;
+}
+
+/* === Movie/merch === */
+ytd-movie-offer-module-renderer,
+ytd-compact-promoted-item-renderer,
+ytd-merch-shelf-renderer {
+  display: none !important;
+}
+
+/* === Premium upsell === */
+ytd-mealbar-promo-renderer,
+tp-yt-paper-dialog:has(ytd-mealbar-promo-renderer),
+ytd-enforcement-message-view-model,
+ytd-background-promo-renderer,
+.yt-mealbar-promo-renderer {
+  display: none !important;
+}
+
+/* === Ad badges === */
+.badge-style-type-ad,
+span.ytd-badge-supported-renderer:has(.badge-style-type-ad) {
+  display: none !important;
+}
+
+/* === Shorts ads === */
+ytd-reel-shelf-renderer[is-ad],
+ytd-ad-slot-renderer[data-ad] {
+  display: none !important;
+}
+
+/* === Engagement panel ads === */
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"] {
+  display: none !important;
+}
